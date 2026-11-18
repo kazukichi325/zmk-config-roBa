@@ -9,20 +9,22 @@
 };
 
 &trackball {
-    automouse-layer = <4>;
+    // オートマウスレイヤーは削除（automouse-layer を書かない＝無効）
     scroll-layers = <5>;
 
-    // arrows {
-    //     layers = <3>;
-    //     bindings =
-    //         <&kp RIGHT_ARROW>,
-    //         <&kp LEFT_ARROW>,
-    //         <&kp UP_ARROW>,
-    //         <&kp DOWN_ARROW>;
-    //     tick = <10>;
-    //     wait-ms = <5>;
-    //     tap-ms = <5>;
-    // };
+    // トラックボールジェスチャー：レイヤー4（J+K 長押し）でボールを転がす
+    // 順番は 右, 左, 上, 下
+    gesture {
+        layers = <4>;
+        bindings =
+            <&kp LC(RIGHT_ARROW)>,  // 右：次のデスクトップ
+            <&kp LC(LEFT_ARROW)>,   // 左：前のデスクトップ
+            <&kp LC(UP_ARROW)>,     // 上：Mission Control
+            <&kp LC(DOWN_ARROW)>;   // 下：アプリケーションウインドウ
+        tick = <60>;      // 大きいほど大きく転がさないと反応しない
+        wait-ms = <400>;  // 連続で発動しないための待ち時間
+        tap-ms = <20>;
+    };
 };
 
 / {
@@ -32,6 +34,11 @@
         Scroll {
             bindings = <&mo 5>;
             key-positions = <19 20>;
+        };
+
+        Gesture {
+            bindings = <&mo 4>;
+            key-positions = <18 19>;
         };
     };
 
