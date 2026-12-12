@@ -8,24 +8,8 @@
     quick-tap-ms = <0>;
 };
 
-&trackball {
-    // オートマウスレイヤーは削除（automouse-layer を書かない＝無効）
-    scroll-layers = <5>;
-
-    // トラックボールジェスチャー：レイヤー4（J+K 長押し）でボールを転がす
-    // 順番は 右, 左, 上, 下
-    gesture {
-        layers = <4>;
-        bindings =
-            <&kp LC(RIGHT_ARROW)>,  // 右：次のデスクトップ
-            <&kp LC(LEFT_ARROW)>,   // 左：前のデスクトップ
-            <&kp LC(UP_ARROW)>,     // 上：Mission Control
-            <&kp LC(DOWN_ARROW)>;   // 下：アプリケーションウインドウ
-        tick = <60>;      // 大きいほど大きく転がさないと反応しない
-        wait-ms = <400>;  // 連続で発動しないための待ち時間
-        tap-ms = <20>;
-    };
-};
+// トラックボールの設定（スクロール・ジェスチャー）は
+// boards/shields/roBa/roBa_R.overlay の trackball_listener に移しました。
 
 / {
     combos {
@@ -132,7 +116,7 @@
         setting {
             bindings = <
 &trans  &trans        &trans        &trans        &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans        &trans
+&trans  &trans        &trans        &trans        &trans  &trans      &trans       &studio_unlock &trans       &trans        &trans        &trans
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &trans        &bt BT_CLR
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                  &bt BT_CLR_ALL
             >;
