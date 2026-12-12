@@ -1,16 +1,37 @@
 manifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
-    - name: kumamuk-git
-      url-base: https://github.com/kumamuk-git
+    - name: cormoran
+      url-base: https://github.com/cormoran
+    - name: zettaface
+      url-base: https://github.com/zettaface
   projects:
+    # ZMK: DYA Studio 用の機能が入った cormoran 版（ZMK v0.3 ベース）
     - name: zmk
-      remote: zmkfirmware
-      revision: v0.3-branch
+      remote: cormoran
+      revision: v0.3-branch+dya
       import: app/west.yml
+
+    # 以下は main が ZMK v0.4 向けに変わったため、v0.3 で動く版に固定しています
+    # トラックボール（PMW3610）ドライバー
     - name: zmk-pmw3610-driver
-      remote: kumamuk-git
-      revision: main
+      remote: cormoran
+      revision: 274c92bec8a0e98499ceff653b8b9bd6486effbe
+    # DYA Studio: Bluetooth 接続先の管理
+    - name: zmk-module-ble-management
+      remote: cormoran
+      revision: 851661cd21f2aded8ec649da86e01a207dc4b973
+    # DYA Studio: スリープ時間などの設定
+    - name: zmk-module-settings-rpc
+      remote: cormoran
+      revision: ad1c995cf910ca989ecd6352a1d0b41ccb18362c
+    # DYA Studio: トラックボールの速度・スクロール調整
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
+      revision: dbf92f764de8b6ffd60bf5850514302875fe2570
+
+    # ボールの動きをキー入力に変える（ジェスチャー用）
+    - name: zmk-input-processor-keybind
+      remote: zettaface
+      revision: 64303bd3932bfa7f49261fc6d0c9a3fdd06f8271
   self:
     path: config
